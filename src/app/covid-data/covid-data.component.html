@@ -1,0 +1,25 @@
+<p>Daily Cases:</p>
+<div *ngFor="let item of data | slice:0:1">
+    <div>Positive Cases:{{item.positive}}</div>
+    <div>Deaths:{{item.death}}</div> 
+</div>
+
+<table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>State</th>
+        <th>Positive Cases</th>
+        <th>Deaths</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of data | slice:0:7">
+        <td>{{item.date }}</td>
+        <td>{{item.state }}</td>
+        <td>{{item.positive }}</td>
+        <td>{{item.death }}</td>
+      </tr>
+    </tbody>
+  </table>
+

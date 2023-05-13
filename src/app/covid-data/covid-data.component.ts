@@ -1,0 +1,34 @@
+import { Component, OnInit } from '@angular/core';
+import { GetDataService } from '../get-data.service';
+
+@Component({
+  selector: 'app-covid-data',
+  templateUrl: './covid-data.component.html',
+})
+
+export class CovidDataComponent implements OnInit {
+  data: any[];
+  states: string[] = ['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'];
+  selectedState = 'AZ';
+
+  constructor(private covidDataService: GetDataService) {
+    this.data = []
+  }
+
+  ngOnInit() {
+    this.getData(this.selectedState);
+  }
+
+  onStateChange(state: string) {
+    if (state) {
+      this.getData(state);
+    }
+  }
+
+  getData(state: string) {
+    this.selectedState = state;
+    this.covidDataService.getData(state).subscribe((response: any[]) => {
+      this.data = response;
+    });
+  }
+}
