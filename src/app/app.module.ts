@@ -8,12 +8,14 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CovidDataComponent } from './covid-data/covid-data.component';
 import { CovidFormComponent } from './covid-form/covid-form.component';
+import { CovidChartComponent } from './covid-chart/covid-chart.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     CovidDataComponent,
     CovidFormComponent,
+    CovidChartComponent,
   ],
   imports: [
     BrowserModule,
