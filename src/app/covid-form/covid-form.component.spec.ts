@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CovidChartComponent } from './covid-chart.component';
+import { CovidFormComponent } from './covid-form.component';
 
-describe('CovidChartComponent', () => {
-  let component: CovidChartComponent;
-  let fixture: ComponentFixture<CovidChartComponent>;
+describe('CovidFormComponent', () => {
+  let component: CovidFormComponent;
+  let fixture: ComponentFixture<CovidFormComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CovidChartComponent ]
+      declarations: [ CovidFormComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CovidChartComponent);
+    fixture = TestBed.createComponent(CovidFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

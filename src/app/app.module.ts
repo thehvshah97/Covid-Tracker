@@ -2,24 +2,25 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import { NgChartsModule } from 'ng2-charts';
-
+import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CovidDataComponent } from './covid-data/covid-data.component';
-import { CovidChartComponent } from './covid-chart/covid-chart.component';
+import { CovidFormComponent } from './covid-form/covid-form.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     CovidDataComponent,
-    CovidChartComponent
+    CovidFormComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    NgChartsModule
+    NgChartsModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

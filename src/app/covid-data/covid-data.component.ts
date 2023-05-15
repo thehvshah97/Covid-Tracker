@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { GetDataService } from '../get-data.service';
+import { CovidFormComponent } from '../covid-form/covid-form.component';
 
 @Component({
   selector: 'app-covid-data',
@@ -29,6 +30,6 @@ export class CovidDataComponent implements OnInit {
     this.selectedState = state;
     this.covidDataService.getData(state).subscribe((response: any[]) => {
       this.data = response;
-    });
+    });        
   }
 }

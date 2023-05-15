@@ -1,0 +1,12 @@
+<h1>My API Front-end</h1>
+<form #userlogin = "ngForm" (ngSubmit) = "onClickSubmit(userlogin.value)" >
+    <label for="state">State:</label>
+    <input type="text" id="state_usa" name="state_usa" ngModel><br><br>
+    <label for="start_date">Start Date:</label>
+    <input type="text" id="start_date" name="start_date" ngModel><br><br>
+    <label for="end_date">End Date:</label>
+    <input type="text" id="end_date" name="end_date" ngModel><br><br>
+    <input type="submit" value="Submit">
+</form>
+<p name="positive_cases">{{positive_cases}}</p>
+<p name="negative_cases">{{negative_cases}}</p>
