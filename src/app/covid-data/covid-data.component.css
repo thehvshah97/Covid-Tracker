@@ -1,0 +1,18 @@
+body{
+    width: 100%;
+}
+
+.covid-cases{
+    width: 100%;
+}
+
+.positive_cases{
+    width: 50%;
+    text-align: center;
+    size: 10px;
+}
+
+.negative_cases{
+    width: 50%;
+    text-align: center;
+}

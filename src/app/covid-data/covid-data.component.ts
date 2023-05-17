@@ -5,6 +5,8 @@ import { CovidFormComponent } from '../covid-form/covid-form.component';
 @Component({
   selector: 'app-covid-data',
   templateUrl: './covid-data.component.html',
+  styleUrls: ['./covid-data.component.css']
+
 })
 
 export class CovidDataComponent implements OnInit {

@@ -1,8 +1,17 @@
+<div>Covid Tracker:</div>
+<table *ngFor="let item of data | slice:0:1" class="covid-cases">
 <p>Daily Cases:</p>
-<div *ngFor="let item of data | slice:0:1">
-    <div>Positive Cases:{{item.positive}}</div>
-    <div>Deaths:{{item.death}}</div> 
-</div>
+  <tr>
+    <td class="positive_cases">
+      <p>Positive Cases:</p>
+      <p>{{item.positive}}</p>
+    </td>
+    <td class="negative_cases">
+      <p>Deaths:</p>
+      <p>{{item.death}}</p>
+    </td> 
+  </tr>
+</table>
 <table>
     <thead>
       <tr>
@@ -21,6 +30,5 @@
       </tr>
     </tbody>
   </table>
-
   
 
