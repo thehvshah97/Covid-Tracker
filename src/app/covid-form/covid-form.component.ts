@@ -10,6 +10,7 @@ import { GetDataService } from '../get-data.service';
 export class CovidFormComponent implements OnInit {
   positive_cases: string = ''
   negative_cases: string = ''
+  isDivVisible: boolean = false;
   constructor(private covidDataService: GetDataService){ }
 
   ngOnInit(){ }
@@ -22,8 +23,10 @@ export class CovidFormComponent implements OnInit {
     end_date = data.end_date
     state_usa = data.state_usa
     this.covidDataService.getCovidData(start_date, end_date, state_usa).subscribe(response => {
-      this.positive_cases = response['Positive']
-      this.negative_cases = response['negative']
+      console.log(response)
+      this.positive_cases = response['positive_cases']
+      this.negative_cases = response['negative_cases']
+      this.isDivVisible = true
     });
   }
 }

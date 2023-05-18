@@ -22,14 +22,11 @@ export class CovidDataComponent implements OnInit {
     this.getData(this.selectedState);
   }
 
-  onStateChange(state: string) {
-    if (state) {
-      this.getData(state);
-    }
+  onStateChange() {
+    this.getData(this.selectedState)
   }
 
   getData(state: string) {
-    this.selectedState = state;
     this.covidDataService.getData(state).subscribe((response: any[]) => {
       this.data = response;
     });        

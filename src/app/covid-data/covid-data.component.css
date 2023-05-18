@@ -2,17 +2,76 @@ body{
     width: 100%;
 }
 
+div {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
 .covid-cases{
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
     width: 100%;
-}
-
-.positive_cases{
-    width: 50%;
-    text-align: center;
-    size: 10px;
-}
-
-.negative_cases{
-    width: 50%;
+    width: 100%;
     text-align: center;
 }
+
+.daily_stats{
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    width: 100%;
+    text-align: center;
+}
+  
+.daily_stats td, .daily_stats th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+  
+.daily_stats tr:nth-child(even){
+    background-color: #f2f2f2;
+}
+  
+.daily_stats tr:hover {
+    background-color: #ddd;
+}
+  
+.daily_stats th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: black;
+    color: white;
+}
+
+.dropdown_state select {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    width: 50%
+  }
+  
+  .dropdown_state select::-ms-expand,
+  .dropdown_state select::-webkit-select-arrow {
+    display: none;
+  }
+  
+  .dropdown_state select::after {
+    content: '\25BC';
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    pointer-events: none;
+    color: #555;
+  }
+  
+  .dropdown_state select option {
+    background-color: #fff;
+    color: #333;
+  }
+  
+  .dropdown_state select option:hover {
+    background-color: #f2f2f2;
+  }

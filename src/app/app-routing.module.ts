@@ -1,7 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { CovidFormComponent } from './covid-form/covid-form.component';
+import { CovidDataComponent } from './covid-data/covid-data.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' }, // Default route
+  { path: 'home', component: CovidDataComponent},
+  { path: 'covid-form', component: CovidFormComponent}
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

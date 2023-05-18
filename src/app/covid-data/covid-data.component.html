@@ -1,6 +1,10 @@
 <div>Covid Tracker:</div>
-<table *ngFor="let item of data | slice:0:1" class="covid-cases">
+<select class="dropdown_state" [(ngModel)]="selectedState" (change)="onStateChange()" name="dropdown" >
+  <option value="">Select an option</option>
+  <option *ngFor="let option of states" [value]="option">{{ option }}</option>
+</select>
 <p>Daily Cases:</p>
+<table *ngFor="let item of data | slice:0:1" class="covid-cases">
   <tr>
     <td class="positive_cases">
       <p>Positive Cases:</p>
@@ -12,7 +16,7 @@
     </td> 
   </tr>
 </table>
-<table>
+<table class="daily_stats">
     <thead>
       <tr>
         <th>Date</th>
@@ -30,5 +34,3 @@
       </tr>
     </tbody>
   </table>
-  
-
