@@ -6,6 +6,7 @@ import { default as Annotation } from 'chartjs-plugin-annotation';
 import { GetDataService } from '../get-data.service';
 import { DataSharingService } from '../data-sharing.service';
 import { Subscription } from 'rxjs';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-covid-chart',
@@ -17,7 +18,7 @@ export class CovidChartComponent implements OnInit {
   selectedState: string = 'az';
   private subscription: Subscription;
   data: number[] = [];
-  dates: number[] = [];
+  dates: any[] = [];
   positive_cases: number[] = [];
   deaths: number[] = []
   public lineChartData: ChartConfiguration['data'] = {
@@ -71,9 +72,16 @@ export class CovidChartComponent implements OnInit {
     this.covidDataService.getData(state).subscribe((response: any[]) => {
       response = response.slice(0, 7)
       response.forEach(item =>{
-        this.dates.push(item.date)
+        const dateString = item.date.toString();
+        const year = Number(dateString.slice(0, 4));
+        const month = Number(dateString.slice(4, 6)) - 1; // Subtract 1 since months are zero-based
+        const day = Number(dateString.slice(6, 8));
+        const date = new Date(year, month, day);
+        const formattedDate = date.toLocaleDateString();  
+        this.dates.push(formattedDate)
         this.positive_cases.push(item.positive)
         this.deaths.push(item.death)
+        console.log(item.date)
       })
       console.log(this.positive_cases)
       this.chart?.update(); 
