@@ -2,6 +2,10 @@
 
 An interactive **Angular 16** analytics dashboard powered by the **`covid_api`** FastAPI backend serving historical US state metrics from [The COVID Tracking Project](https://covidtracking.com/data/api) archive.
 
+![COVID-19 Tracker Dashboard Preview](docs/dashboard-preview.jpg)
+
+*Sample dashboard mockup (illustrative figures shown; the live app pulls real historical data from `covid_api`).*
+
 > **Archive notice:** The COVID Tracking Project stopped collecting new data on **March 7, 2021**. The dashboard defaults to the **latest available reporting window** so every view immediately surfaces meaningful historical data.
 
 ## Features
