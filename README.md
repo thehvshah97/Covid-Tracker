@@ -1,6 +1,6 @@
 # COVID-19 Data Dashboard
 
-An interactive **Angular 16** analytics dashboard powered by the **`covid_api`** FastAPI backend serving historical US state metrics from [The COVID Tracking Project](https://covidtracking.com/data/api) archive.
+An interactive **Angular 16** analytics dashboard powered by the [**`covid_api`**](https://github.com/thehvshah97/Covid-API) FastAPI backend serving historical US state metrics from [The COVID Tracking Project](https://covidtracking.com/data/api) archive.
 
 ![COVID-19 Tracker Dashboard Preview](docs/dashboard-preview.jpg)
 
@@ -56,9 +56,14 @@ src/
 
 ### 1. Start the FastAPI backend (`covid_api`)
 
+Clone and run the backend repository ([`thehvshah97/Covid-API`](https://github.com/thehvshah97/Covid-API)):
+
 ```bash
-cd "../Python Programming/covid_api"
+git clone https://github.com/thehvshah97/Covid-API.git
+cd Covid-API
+python3 -m venv .venv
 source .venv/bin/activate
+pip install -e .
 uvicorn covid_api.main:app --reload
 ```
 
@@ -67,6 +72,7 @@ The API runs at `http://127.0.0.1:8000` (interactive docs at `/docs`).
 ### 2. Start the Angular frontend
 
 ```bash
+npm install
 npm start
 ```
 

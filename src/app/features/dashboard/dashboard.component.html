@@ -90,7 +90,7 @@
     <h3>Unable to load COVID-19 data</h3>
     <p>{{ error.message }}</p>
     <p *ngIf="error.status === 0">
-      Start the backend in <code>Python Programming/covid_api</code> with
+      Start the <a href="https://github.com/thehvshah97/Covid-API" target="_blank" rel="noopener noreferrer">covid_api</a> backend with
       <code>uvicorn covid_api.main:app --reload</code>, then click Retry.
     </p>
     <button type="button" class="btn btn-primary" (click)="retry()">Retry</button>
