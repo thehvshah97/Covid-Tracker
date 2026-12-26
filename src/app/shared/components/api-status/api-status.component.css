@@ -1,0 +1,48 @@
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.status-pill:hover {
+  opacity: 0.85;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-loading {
+  background: var(--bg-surface-hover);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.status-ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border-color: #bbf7d0;
+}
+
+.status-degraded {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+  border-color: #fde68a;
+}
+
+.status-offline {
+  background: var(--status-err-bg);
+  color: var(--status-err);
+  border-color: #fecaca;
+}

@@ -1,18 +1,23 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CovidFormComponent } from './covid-form/covid-form.component';
-import { CovidDataComponent } from './covid-data/covid-data.component';
-import { CovidChartComponent } from './covid-chart/covid-chart.component';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
+import { RangeExplorerComponent } from './features/range-explorer/range-explorer.component';
+import { StatesDirectoryComponent } from './features/states-directory/states-directory.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' }, // Default route
-  { path: 'home', component: CovidDataComponent},
-  { path: 'covid-form', component: CovidFormComponent},
-  { path: 'covid-chart', component: CovidChartComponent}
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'explorer', component: RangeExplorerComponent },
+  { path: 'states', component: StatesDirectoryComponent },
+  // Legacy route redirects
+  { path: 'home', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: 'covid-chart', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: 'covid-form', redirectTo: '/explorer', pathMatch: 'full' },
+  { path: '**', redirectTo: '/dashboard' },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
