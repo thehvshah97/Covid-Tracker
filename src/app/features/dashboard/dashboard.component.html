@@ -1,0 +1,313 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ selectedStateName }} Overview</h1>
+    <p class="page-subtitle" *ngIf="windowSummaryLabel; else defaultSub">
+      {{ windowSummaryLabel }}
+    </p>
+    <ng-template #defaultSub>
+      <p class="page-subtitle">Historical COVID-19 metrics from The COVID Tracking Project archive</p>
+    </ng-template>
+  </div>
+
+  <div class="toolbar">
+    <div class="state-picker">
+      <label for="dashboard-state-select" class="sr-only">Select state</label>
+      <select
+        id="dashboard-state-select"
+        class="control-select state-select"
+        [ngModel]="selectedState"
+        (ngModelChange)="onStateChange($event)"
+      >
+        <option *ngIf="states.length === 0" [value]="selectedState">{{ selectedState }}</option>
+        <option *ngFor="let st of states" [value]="st.code">
+          {{ st.code }} — {{ st.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="segmented" role="group" aria-label="Time window">
+      <button
+        *ngFor="let preset of presets"
+        type="button"
+        [class.active]="activeWindow.mode === 'preset' && activeWindow.days === preset.days && !showCustomDates"
+        (click)="selectPreset(preset.days)"
+      >
+        {{ preset.label }}
+      </button>
+      <button
+        type="button"
+        [class.active]="activeWindow.mode === 'custom' || showCustomDates"
+        (click)="toggleCustomDates()"
+      >
+        Custom
+      </button>
+    </div>
+
+    <button type="button" class="btn" (click)="retry()" [disabled]="loading">
+      Refresh
+    </button>
+  </div>
+</div>
+
+<!-- Optional custom date picker panel -->
+<div class="card custom-range-bar mb-4" *ngIf="showCustomDates">
+  <div class="custom-range-inner">
+    <div class="date-field">
+      <label for="custom-start">Start Date</label>
+      <input
+        id="custom-start"
+        type="date"
+        class="control-input"
+        [(ngModel)]="customStartDate"
+        [min]="archiveStart"
+        [max]="archiveEnd"
+      />
+    </div>
+    <div class="date-field">
+      <label for="custom-end">End Date</label>
+      <input
+        id="custom-end"
+        type="date"
+        class="control-input"
+        [(ngModel)]="customEndDate"
+        [min]="archiveStart"
+        [max]="archiveEnd"
+      />
+    </div>
+    <button type="button" class="btn btn-primary" (click)="applyCustomDates()">
+      Apply Range
+    </button>
+    <span class="range-hint">Archive spans Jan 2020 – Mar 7, 2021</span>
+  </div>
+  <div class="alert alert-error mt-2" *ngIf="customDateError">
+    <span>{{ customDateError }}</span>
+  </div>
+</div>
+
+<!-- Error state -->
+<div class="card mb-4" *ngIf="!loading && error">
+  <div class="empty-state">
+    <h3>Unable to load COVID-19 data</h3>
+    <p>{{ error.message }}</p>
+    <p *ngIf="error.status === 0">
+      Start the backend in <code>Python Programming/covid_api</code> with
+      <code>uvicorn covid_api.main:app --reload</code>, then click Retry.
+    </p>
+    <button type="button" class="btn btn-primary" (click)="retry()">Retry</button>
+  </div>
+</div>
+
+<!-- Loading skeleton -->
+<ng-container *ngIf="loading">
+  <div class="kpi-grid mb-4">
+    <div class="kpi-card" *ngFor="let i of [1,2,3,4,5,6]">
+      <div class="skeleton" style="height: 12px; width: 55%;"></div>
+      <div class="skeleton" style="height: 28px; width: 70%; margin-top: 6px;"></div>
+      <div class="skeleton" style="height: 12px; width: 45%; margin-top: 4px;"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="skeleton" style="height: 320px; width: 100%;"></div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Loaded content -->
+<ng-container *ngIf="!loading && !error && summary">
+  <!-- KPI Cards -->
+  <section class="kpi-grid mb-4" aria-label="Key metrics">
+    <div class="kpi-card" style="--kpi-accent: var(--metric-cases);">
+      <span class="kpi-label">Positive Cases</span>
+      <span class="kpi-value">{{ summary.metrics.positive_cases | number }}</span>
+      <span class="kpi-meta">New cases in {{ summary.days_count }}-day window</span>
+    </div>
+
+    <div class="kpi-card" style="--kpi-accent: var(--metric-deaths);">
+      <span class="kpi-label">Reported Deaths</span>
+      <span class="kpi-value">{{ summary.metrics.deaths | number }}</span>
+      <span class="kpi-meta">Sum of daily death increases</span>
+    </div>
+
+    <div class="kpi-card" style="--kpi-accent: var(--metric-tests);">
+      <span class="kpi-label">Total Tests Added</span>
+      <span class="kpi-value">{{ summary.metrics.total_test_results_increase | number }}</span>
+      <span class="kpi-meta">
+        <span class="badge badge-blue" *ngIf="positivityRate !== null">
+          {{ positivityRate | number:'1.1-1' }}% positive
+        </span>
+        <span *ngIf="positivityRate === null">Positivity unavailable</span>
+      </span>
+    </div>
+
+    <div class="kpi-card" style="--kpi-accent: var(--metric-hospital);">
+      <span class="kpi-label">Currently Hospitalized</span>
+      <span class="kpi-value">
+        {{
+          summary.metrics.latest_hospitalized_currently !== null
+            ? (summary.metrics.latest_hospitalized_currently | number)
+            : 'N/A'
+        }}
+      </span>
+      <span class="kpi-meta">Latest reported census in window</span>
+    </div>
+
+    <div class="kpi-card" style="--kpi-accent: #f59e0b;">
+      <span class="kpi-label">Hospitalized Increase</span>
+      <span class="kpi-value">{{ summary.metrics.hospitalized_increase | number }}</span>
+      <span class="kpi-meta">Cumulative admissions change</span>
+    </div>
+
+    <div class="kpi-card" style="--kpi-accent: var(--metric-negative);">
+      <span class="kpi-label">Negative Tests</span>
+      <span class="kpi-value">{{ summary.metrics.negative_cases | number }}</span>
+      <span class="kpi-meta">Daily negative test increases</span>
+    </div>
+  </section>
+
+  <!-- Primary Chart -->
+  <section class="mb-4">
+    <app-state-chart [records]="dailyRecords" [stateCode]="selectedState"></app-state-chart>
+  </section>
+
+  <!-- Secondary Row: Table + State Metadata -->
+  <section class="secondary-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Daily Reporting Log</h2>
+          <p class="card-subtitle">
+            Showing {{ sortedTableRecords.length }} of {{ dailyRecords.length }} records
+          </p>
+        </div>
+
+        <div class="table-actions">
+          <div class="segmented" role="group" aria-label="Rows to show">
+            <button type="button" [class.active]="tableLimit === 14" (click)="setTableLimit(14)">14</button>
+            <button type="button" [class.active]="tableLimit === 30" (click)="setTableLimit(30)">30</button>
+            <button type="button" [class.active]="tableLimit === 0" (click)="setTableLimit(0)">All</button>
+          </div>
+          <button type="button" class="btn btn-sm" (click)="exportCsv()">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="sortable" (click)="toggleSort('date')">
+                Date {{ sortIndicator('date') }}
+              </th>
+              <th class="num sortable" (click)="toggleSort('positive_increase')">
+                New Cases {{ sortIndicator('positive_increase') }}
+              </th>
+              <th class="num sortable" (click)="toggleSort('death_increase')">
+                Deaths {{ sortIndicator('death_increase') }}
+              </th>
+              <th class="num sortable" (click)="toggleSort('hospitalized_currently')">
+                Hospitalized {{ sortIndicator('hospitalized_currently') }}
+              </th>
+              <th class="num sortable" (click)="toggleSort('total_test_results_increase')">
+                Tests {{ sortIndicator('total_test_results_increase') }}
+              </th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of sortedTableRecords">
+              <td class="tabular-nums">{{ formatDate(row.date) }}</td>
+              <td class="num">
+                {{ row.positive_increase !== null ? (row.positive_increase | number) : '—' }}
+              </td>
+              <td class="num">
+                {{ row.death_increase !== null ? (row.death_increase | number) : '—' }}
+              </td>
+              <td class="num">
+                {{ row.hospitalized_currently !== null ? (row.hospitalized_currently | number) : '—' }}
+              </td>
+              <td class="num">
+                {{ row.total_test_results_increase !== null ? (row.total_test_results_increase | number) : '—' }}
+              </td>
+              <td>
+                <span
+                  *ngIf="row.data_quality_grade"
+                  class="grade-pill"
+                  [ngClass]="gradeClass(row.data_quality_grade)"
+                >
+                  {{ row.data_quality_grade }}
+                </span>
+                <span *ngIf="!row.data_quality_grade" class="muted">—</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="card context-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">State Context</h2>
+          <p class="card-subtitle">Official links &amp; reporting notes</p>
+        </div>
+        <span class="badge badge-neutral">{{ selectedState }}</span>
+      </div>
+
+      <div class="card-body context-body" *ngIf="stateDetail; else noDetail">
+        <div class="meta-row" *ngIf="stateDetail.last_update_et">
+          <span class="meta-label">Last Reported Update</span>
+          <span class="meta-value">{{ stateDetail.last_update_et }} ET</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-label">Latest Data Date</span>
+          <span class="meta-value">{{ formatDate(summary.latest_available_date) }}</span>
+        </div>
+
+        <div class="meta-links" *ngIf="stateDetail.covid19_site || stateDetail.twitter">
+          <a
+            *ngIf="stateDetail.covid19_site"
+            class="btn btn-sm"
+            [href]="stateDetail.covid19_site"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official Health Site &nearr;
+          </a>
+          <a
+            *ngIf="stateDetail.twitter"
+            class="btn btn-sm"
+            [href]="'https://twitter.com/' + stateDetail.twitter.replace('@', '')"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ stateDetail.twitter }}
+          </a>
+        </div>
+
+        <div class="notes-block" *ngIf="stateDetail.notes">
+          <span class="meta-label">Reporting Notes</span>
+          <p class="notes-text">{{ displayedNotes }}</p>
+          <button
+            *ngIf="isLongNotes"
+            type="button"
+            class="btn btn-ghost btn-sm mt-1"
+            (click)="notesExpanded = !notesExpanded"
+          >
+            {{ notesExpanded ? 'Show less' : 'Read full notes' }}
+          </button>
+        </div>
+
+        <div class="quick-link">
+          <a routerLink="/explorer" class="btn btn-sm">Compare with another state &rarr;</a>
+        </div>
+      </div>
+
+      <ng-template #noDetail>
+        <div class="card-body">
+          <p class="card-subtitle">Metadata for {{ selectedState }} is currently unavailable.</p>
+        </div>
+      </ng-template>
+    </aside>
+  </section>
+</ng-container>

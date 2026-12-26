@@ -1,0 +1,171 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Range Explorer &amp; Comparison</h1>
+    <p class="page-subtitle">
+      Query exact historical date ranges and optionally compare two US states side-by-side
+    </p>
+  </div>
+</div>
+
+<!-- Query Form -->
+<section class="card mb-4">
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="explorer-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="primaryState">Primary State</label>
+          <select id="primaryState" class="control-select" formControlName="primaryState">
+            <option *ngIf="states.length === 0" [value]="form.value.primaryState">
+              {{ form.value.primaryState }}
+            </option>
+            <option *ngFor="let st of states" [value]="st.code">
+              {{ st.code }} — {{ st.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="compareState">Compare With (optional)</label>
+          <select id="compareState" class="control-select" formControlName="compareState">
+            <option value="">None (single state)</option>
+            <option *ngFor="let st of states" [value]="st.code">
+              {{ st.code }} — {{ st.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="startDate">Start Date</label>
+          <input
+            id="startDate"
+            type="date"
+            class="control-input"
+            formControlName="startDate"
+            [min]="archiveStart"
+            [max]="archiveEnd"
+          />
+        </div>
+
+        <div class="field">
+          <label for="endDate">End Date</label>
+          <input
+            id="endDate"
+            type="date"
+            class="control-input"
+            formControlName="endDate"
+            [min]="archiveStart"
+            [max]="archiveEnd"
+          />
+        </div>
+
+        <div class="field submit-field">
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            {{ loading ? 'Loading…' : 'Run Query' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="presets-row mt-3">
+        <span class="preset-label">Presets:</span>
+        <button
+          *ngFor="let preset of presets"
+          type="button"
+          class="btn btn-sm"
+          (click)="applyPreset(preset)"
+        >
+          {{ preset.label }}
+        </button>
+      </div>
+    </form>
+
+    <div class="alert alert-error mt-3" *ngIf="validationError">
+      <span>{{ validationError }}</span>
+    </div>
+
+    <div class="alert alert-error mt-3" *ngIf="error">
+      <span>{{ error }}</span>
+    </div>
+  </div>
+</section>
+
+<!-- Loading -->
+<div class="card mb-4" *ngIf="loading">
+  <div class="card-body">
+    <div class="skeleton" style="height: 300px; width: 100%;"></div>
+  </div>
+</div>
+
+<!-- Results -->
+<ng-container *ngIf="!loading && primaryResult">
+  <section class="results-grid mb-4">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">
+            {{ stateName(primaryResult.code) }}
+            <ng-container *ngIf="comparisonResult">
+              vs. {{ stateName(comparisonResult.code) }}
+            </ng-container>
+          </h2>
+          <p class="card-subtitle">
+            {{ formatDate(primaryResult.summary.start_date) }} –
+            {{ formatDate(primaryResult.summary.end_date) }}
+            ({{ primaryResult.summary.days_count }} days)
+          </p>
+        </div>
+        <button type="button" class="btn btn-sm" (click)="exportPrimaryCsv()">
+          Export {{ primaryResult.code }} CSV
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="num">{{ primaryResult.code }}</th>
+              <th class="num" *ngIf="comparisonResult">{{ comparisonResult.code }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of comparisonRows">
+              <td class="metric-name">{{ row.label }}</td>
+              <td class="num strong-cell">{{ row.primary }}</td>
+              <td class="num strong-cell" *ngIf="comparisonResult">{{ row.secondary }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Trend Comparison</h2>
+          <p class="card-subtitle">{{ metrics[activeMetric].label }} over selected range</p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Comparison metric">
+          <button
+            *ngFor="let key of metricKeys"
+            type="button"
+            role="tab"
+            [class.active]="activeMetric === key"
+            (click)="selectMetric(key)"
+          >
+            {{ metrics[key].shortLabel }}
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap">
+          <canvas
+            baseChart
+            [data]="chartData"
+            [options]="chartOptions"
+            [type]="chartType"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+</ng-container>

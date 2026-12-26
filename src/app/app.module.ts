@@ -1,32 +1,34 @@
-import { NgModule, importProvidersFrom } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgChartsModule } from 'ng2-charts';
-import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { CovidDataComponent } from './covid-data/covid-data.component';
-import { CovidFormComponent } from './covid-form/covid-form.component';
-import { CovidChartComponent } from './covid-chart/covid-chart.component';
-import { DataSharingService } from './data-sharing.service';
-import { GetDataService } from './get-data.service';
+import { ApiStatusComponent } from './shared/components/api-status/api-status.component';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
+import { StateChartComponent } from './features/dashboard/components/state-chart/state-chart.component';
+import { RangeExplorerComponent } from './features/range-explorer/range-explorer.component';
+import { StatesDirectoryComponent } from './features/states-directory/states-directory.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    CovidDataComponent,
-    CovidFormComponent,
-    CovidChartComponent,
+    ApiStatusComponent,
+    DashboardComponent,
+    StateChartComponent,
+    RangeExplorerComponent,
+    StatesDirectoryComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
     NgChartsModule,
-    FormsModule
   ],
-  providers: [DataSharingService, GetDataService],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

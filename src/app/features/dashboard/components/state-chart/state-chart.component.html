@@ -1,0 +1,76 @@
+<div class="card">
+  <div class="card-header chart-header">
+    <div>
+      <h2 class="card-title">
+        {{ currentDefinition.label }}
+        <span class="state-chip" *ngIf="stateCode">{{ stateCode }}</span>
+      </h2>
+      <p class="card-subtitle">{{ currentDefinition.description }}</p>
+    </div>
+
+    <div class="chart-toolbar">
+      <div class="segmented" role="tablist" aria-label="Chart metric">
+        <button
+          *ngFor="let key of metricKeys"
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeMetric === key"
+          [class.active]="activeMetric === key"
+          (click)="selectMetric(key)"
+        >
+          {{ metrics[key].shortLabel }}
+        </button>
+      </div>
+
+      <div class="chart-options">
+        <div class="segmented" role="group" aria-label="Chart type">
+          <button
+            type="button"
+            [class.active]="chartType === 'line'"
+            (click)="setChartType('line')"
+          >
+            Line
+          </button>
+          <button
+            type="button"
+            [class.active]="chartType === 'bar'"
+            (click)="setChartType('bar')"
+          >
+            Bar
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-sm"
+          [class.avg-active]="showMovingAverage"
+          (click)="toggleMovingAverage()"
+          title="Toggle 7-day rolling average line"
+        >
+          7-Day Avg
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="chart-container" *ngIf="hasSeriesData; else noData">
+      <canvas
+        baseChart
+        [data]="chartData"
+        [options]="chartOptions"
+        [type]="resolvedChartType"
+      ></canvas>
+    </div>
+
+    <ng-template #noData>
+      <div class="empty-state">
+        <h3>No {{ currentDefinition.shortLabel.toLowerCase() }} data reported</h3>
+        <p>
+          {{ stateCode || 'This state' }} did not report values for
+          {{ currentDefinition.label.toLowerCase() }} during the selected window.
+        </p>
+      </div>
+    </ng-template>
+  </div>
+</div>

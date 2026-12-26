@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="status-pill"
+  [ngClass]="statusClass"
+  [attr.title]="statusTooltip"
+  (click)="checkStatus()"
+>
+  <span class="status-dot"></span>
+  <span>{{ statusLabel }}</span>
+</button>
